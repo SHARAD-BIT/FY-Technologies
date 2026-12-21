@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { NavLink } from '@/lib/types';
@@ -46,6 +47,7 @@ export default function Nav({ mark, rest, links, cta, labels }: Props) {
       <header className={hidden && !open ? 'nav hide' : 'nav'} id="nav">
         <div className="nav-bar glass">
           <Link className="logo" href="/" title={labels.home} onClick={close}>
+            <Image src="/logo.png" alt="" width={34} height={34} className="logo-mark" priority />
             <b>{mark}</b>{' '}
             <span>{rest}</span>
           </Link>

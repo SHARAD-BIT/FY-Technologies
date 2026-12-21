@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BriefLink } from '@/components/Text';
 import { getYear } from '@/lib/api';
@@ -11,6 +12,7 @@ export default async function Footer({ c }: { c: SiteContent }) {
         <div className="foot-top">
           <div className="foot-brand">
             <Link className="logo logo-lg" href="/" title={c.ui.home}>
+              <Image src="/logo.png" alt="" width={44} height={44} className="logo-mark" />
               <b>{c.site.mark}</b>{' '}
               <span>{c.site.rest}</span>
             </Link>

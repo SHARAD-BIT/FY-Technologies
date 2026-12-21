@@ -23,7 +23,7 @@ export function organizationLd(c: SiteContent) {
     name: c.site.name,
     url,
     description: c.site.description,
-    logo: `${url}/icon.svg`,
+    logo: `${url}/logo.png`,
     ...(isRealEmail(c.site.email) ? { email: c.site.email } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
