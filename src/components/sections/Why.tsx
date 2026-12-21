@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Lines } from '@/components/Text';
 import type { SiteContent } from '@/lib/types';
 
@@ -31,6 +32,7 @@ export default function Why({ why }: { why: SiteContent['why'] }) {
           </div>
         </article>
       </div>
+      <Link className="see-all more-link fade" href={why.more.href}>{why.more.label} <span>&rarr;</span></Link>
     </section>
   );
 }

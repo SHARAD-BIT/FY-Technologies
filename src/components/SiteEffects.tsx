@@ -21,8 +21,12 @@ export default function SiteEffects() {
     const ac = new AbortController();
     const { signal } = ac;
     const root = document.documentElement;
-    const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
-    const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+    // Next.js keeps pages the visitor has left in the document, hidden, so going back is instant.
+    // Everything here works on the page that is on screen and ignores those.
+    const parked = [...document.querySelectorAll('main')].filter((m) => m.getClientRects().length === 0);
+    const onScreen = (el: Element) => !parked.some((m) => m.contains(el));
+    const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)].filter(onScreen);
+    const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => $$<T>(s, r)[0] ?? null;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const observers: IntersectionObserver[] = [];

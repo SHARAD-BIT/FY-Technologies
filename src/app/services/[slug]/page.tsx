@@ -40,12 +40,12 @@ export default async function ServicePage({ params }: Props) {
   const p = c.servicePage;
 
   return (
-    <main id="top">
+    <main>
       <section className="svc-hero wrap" data-hero>
         <nav className="crumbs fade" aria-label={c.ui.breadcrumb}>
           <Link href="/">{c.ui.home}</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/#services">{p.services}</Link>
+          <Link href={c.pages.services.path}>{c.pages.services.crumb}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{s.name}</span>
         </nav>
@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: Props) {
         <p className="lede fade" style={vars({ '--d': '.3s' })}>{s.hero.lede}</p>
         <div className="hero-ctas fade" style={vars({ '--d': '.45s' })}>
           <BriefLink className="btn btn-solid" preset={s.briefValue}><span>{c.ui.startProject}</span></BriefLink>
-          <Link className="btn btn-glass glass" href="/#services"><span>{p.allServices}</span></Link>
+          <Link className="btn btn-glass glass" href={c.pages.services.path}><span>{p.allServices}</span></Link>
         </div>
       </section>
 
@@ -79,7 +79,7 @@ export default async function ServicePage({ params }: Props) {
 
       <Faq title={p.faqTitle} items={s.faq} />
       <Services title={p.relatedTitle} items={others} learnMore={c.ui.learnMore} />
-      <Cta cta={c.cta} ui={c.ui} email={c.site.email} preset={s.briefValue} />
+      <Cta cta={c.cta} ui={c.ui} site={c.site} preset={s.briefValue} />
 
       <JsonLd data={serviceLd(c, s)} />
       <JsonLd data={breadcrumbLd(c, s)} />

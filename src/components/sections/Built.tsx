@@ -2,13 +2,9 @@ import { Lines } from '@/components/Text';
 import type { SiteContent } from '@/lib/types';
 
 /** A browser frame with an illustrative website scrolling inside it. */
-export default function Built({ built }: { built: SiteContent['built'] }) {
+export function Device({ built }: { built: SiteContent['built'] }) {
   const s = built.sample;
   return (
-    <section className="built" id="build">
-      <div className="built-head">
-        <h2 className="display reveal"><Lines lines={built.title} /></h2>
-      </div>
       <div className="built-stage">
         <div className="device glass glass-flat">
           <div className="device-bar">
@@ -49,6 +45,16 @@ export default function Built({ built }: { built: SiteContent['built'] }) {
           </div>
         </div>
       </div>
+  );
+}
+
+export default function Built({ built }: { built: SiteContent['built'] }) {
+  return (
+    <section className="built" id="build">
+      <div className="built-head">
+        <h2 className="display reveal"><Lines lines={built.title} /></h2>
+      </div>
+      <Device built={built} />
       <p className="built-sub fade">{built.caption}</p>
     </section>
   );

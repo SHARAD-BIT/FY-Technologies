@@ -1,6 +1,8 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { BriefLink, Lines, vars } from '@/components/Text';
-import type { AppsDemo, CrmDemo, LmsDemo, SiteContent } from '@/lib/types';
+import { Lines, vars } from '@/components/Text';
+import type { AppsDemo, CrmDemo, LmsDemo, Project, SiteContent } from '@/lib/types';
 
 /** Illustrative product screens, drawn in HTML and CSS from the demo data in the content API. */
 
@@ -131,13 +133,89 @@ function Card({ index, tall, copy, children }: { index: number; tall?: boolean; 
   );
 }
 
+/** A live project: the real site in a browser window, or the real app's screens in phones, with a link out. */
+function ProjectCard({ index, project: p, visit, newTab }: { index: number; project: Project; visit: string; newTab: string }) {
+  return (
+    <article className="stack-card" style={vars({ '--i': index })}>
+      <div className="stack-inner">
+        {p.screens ? (
+          <div className="shot shot-app">
+            <div className="phones app-phones">
+              {p.screens.map((s, i) => (
+                <div className={i % 2 ? 'phone-col' : 'phone-col lower'} key={s.src}>
+                  <span className="phone-os" aria-hidden="true">{s.label}</span>
+                  <div className="phone and">
+                    <div className="screen">
+                      <Image src={s.src} alt={s.alt} width={s.width} height={s.height} sizes="(max-width: 760px) 28vw, 240px" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : p.image ? (
+          <div className="shot">
+            <div className="win site-win">
+              <div className="site-bar" aria-hidden="true">
+                <div className="lights"><i /><i /><i /></div>
+                <div className="url">{p.host}</div>
+                <span />
+              </div>
+              <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 760px) 92vw, 1000px" />
+            </div>
+          </div>
+        ) : null}
+        <div className="stack-dim" />
+        <div className="stack-cap stack-cap-solid glass">
+          <h3>{p.name}</h3>
+          <span className="stack-kind">{p.kind}</span>
+          <p>{p.summary}</p>
+          <ul className="feats">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          <a className="row-cta" href={p.url} target="_blank" rel="noopener">
+            {p.cta ?? visit} &#8599;<span className="sr-only"> ({newTab})</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** The live projects as their own stack. Used on the work page. */
+export function ProjectStack({ projects, newTab }: { projects: SiteContent['projects']; newTab: string }) {
+  return (
+    <section className="work" id="projects">
+      <div className="wrap">
+        <div className="work-head">
+          <h2 className="display reveal"><Lines lines={projects.title} /></h2>
+          <p className="lede work-lede fade">{projects.lede}</p>
+        </div>
+        <div className="stack">
+          {projects.items.map((p, i) => <ProjectCard key={p.slug} index={i} project={p} visit={projects.visit} newTab={newTab} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** One product screen on its own, not stacked. Used on the work page. */
+export function DemoCard({ kind, work }: { kind: 'crm' | 'lms' | 'apps'; work: SiteContent['work'] }) {
+  return (
+    <div className="stack stack-static">
+      {kind === 'crm' && <Card index={0} copy={work.crm}><Crm d={work.crm.demo} /></Card>}
+      {kind === 'lms' && <Card index={0} copy={work.lms}><Lms d={work.lms.demo} /></Card>}
+      {kind === 'apps' && <Card index={0} copy={work.apps} tall><Phones d={work.apps.demo} /></Card>}
+    </div>
+  );
+}
+
+/** The home page stack: the illustrative screens. Live projects are on the work page. */
 export default function Work({ work }: { work: SiteContent['work'] }) {
   return (
     <section className="work" id="work">
       <div className="wrap">
         <div className="work-head">
           <h2 className="display reveal"><Lines lines={work.title} /></h2>
-          <BriefLink className="see-all fade">{work.link} <span>&rarr;</span></BriefLink>
+          <Link className="see-all fade" href={work.more.href}>{work.more.label} <span>&rarr;</span></Link>
         </div>
         <div className="stack">
           <Card index={0} copy={work.crm}><Crm d={work.crm.demo} /></Card>

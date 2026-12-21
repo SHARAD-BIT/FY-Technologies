@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { NavLink } from '@/lib/types';
 
@@ -16,6 +17,9 @@ type Props = {
 export default function Nav({ mark, rest, links, cta, labels }: Props) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const pathname = usePathname();
+  // A section is current on its own page and on the pages beneath it.
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? 'page' as const : undefined);
 
   // The sheet and burger are styled from a class on <html>.
   useEffect(() => {
@@ -51,11 +55,11 @@ export default function Nav({ mark, rest, links, cta, labels }: Props) {
           </Link>
           <nav className="nav-links" aria-label={labels.primary}>
             {links.map((l) => (
-              <Link key={l.href} href={l.href}>{l.label}</Link>
+              <Link key={l.href} href={l.href} aria-current={current(l.href)}>{l.label}</Link>
             ))}
           </nav>
           <div className="nav-side">
-            <Link className="btn btn-solid btn-sm" href="/#contact" data-brief="" onClick={close}>
+            <Link className="btn btn-solid btn-sm" href="/contact" data-brief="" onClick={close}>
               <span>{cta}</span>
             </Link>
             <button
@@ -76,9 +80,9 @@ export default function Nav({ mark, rest, links, cta, labels }: Props) {
       <div className="sheet" id="sheet" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <div className="sheet-inner glass">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={close}>{l.label}</Link>
+            <Link key={l.href} href={l.href} aria-current={current(l.href)} onClick={close}>{l.label}</Link>
           ))}
-          <Link className="btn btn-solid sheet-cta" href="/#contact" data-brief="" onClick={close}>
+          <Link className="btn btn-solid sheet-cta" href="/contact" data-brief="" onClick={close}>
             <span>{cta}</span>
           </Link>
         </div>

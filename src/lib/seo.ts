@@ -1,4 +1,6 @@
-import type { Faq, Service, SiteContent } from './types';
+import type { Metadata } from 'next';
+import type { Faq, PageBase, Service, SiteContent } from './types';
+import { isRealEmail } from '@/lib/contact';
 
 /**
  * The public origin of the site. Set NEXT_PUBLIC_SITE_URL in production: canonical
@@ -11,8 +13,18 @@ export function siteUrl(): string {
 
 export const servicePath = (slug: string) => `/services/${slug}`;
 
-/** A placeholder address must never reach search engines as the company's contact. */
-const isRealEmail = (email: string) => !email.endsWith('.example');
+/** Title, description, canonical URL and share tags for a standalone page. */
+export function pageMetadata(c: SiteContent, page: PageBase): Metadata {
+  const title = c.seo.titleTemplate.replace('%s', page.seo.title);
+  return {
+    title: page.seo.title,
+    description: page.seo.description,
+    alternates: { canonical: page.path },
+    openGraph: { type: 'website', siteName: c.site.name, title, description: page.seo.description, url: page.path, locale: 'en_US' },
+    twitter: { card: 'summary_large_image', title, description: page.seo.description },
+  };
+}
+
 
 export function organizationLd(c: SiteContent) {
   const url = siteUrl();
@@ -25,6 +37,13 @@ export function organizationLd(c: SiteContent) {
     description: c.site.description,
     logo: `${url}/logo.png`,
     ...(isRealEmail(c.site.email) ? { email: c.site.email } : {}),
+    ...(c.site.linkedin ? { sameAs: [c.site.linkedin] } : {}),
+    ...(c.site.phones.length
+      ? {
+          telephone: c.site.phones[0].tel,
+          contactPoint: c.site.phones.map((p) => ({ '@type': 'ContactPoint', telephone: p.tel, contactType: 'customer service' })),
+        }
+      : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: c.servicePage.services,
@@ -83,15 +102,20 @@ export function serviceLd(c: SiteContent, s: Service) {
   };
 }
 
-export function breadcrumbLd(c: SiteContent, s: Service) {
+/** The breadcrumb trail below Home, for search results. */
+export function crumbsLd(c: SiteContent, trail: { name: string; path: string }[]) {
   const url = siteUrl();
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: c.ui.home, item: url },
-      { '@type': 'ListItem', position: 2, name: c.servicePage.services, item: `${url}/#services` },
-      { '@type': 'ListItem', position: 3, name: s.name, item: `${url}${servicePath(s.slug)}` },
-    ],
+    itemListElement: [{ name: c.ui.home, path: '' }, ...trail].map((t, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: t.name,
+      item: `${url}${t.path}`,
+    })),
   };
 }
+
+export const breadcrumbLd = (c: SiteContent, s: Service) =>
+  crumbsLd(c, [{ name: c.pages.services.crumb, path: c.pages.services.path }, { name: s.name, path: servicePath(s.slug) }]);

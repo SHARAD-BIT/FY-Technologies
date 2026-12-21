@@ -4,6 +4,7 @@ import BriefDialog from '@/components/BriefDialog';
 import Footer from '@/components/Footer';
 import Nav from '@/components/Nav';
 import SiteEffects from '@/components/SiteEffects';
+import WhatsAppButton from '@/components/WhatsApp';
 import { JsonLd } from '@/components/Text';
 import { getContent } from '@/lib/api';
 import { organizationLd, siteUrl, websiteLd } from '@/lib/seo';
@@ -66,7 +67,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         {children}
         <Footer c={c} />
-        <BriefDialog copy={c.brief} email={c.site.email} />
+        <WhatsAppButton site={c.site} ui={c.ui} />
+        <BriefDialog copy={c.brief} email={c.site.email} whatsapp={c.site.whatsapp?.number} />
         <SiteEffects />
 
         <JsonLd data={organizationLd(c)} />

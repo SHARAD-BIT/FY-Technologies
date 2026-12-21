@@ -16,6 +16,13 @@ export const content: SiteContent = {
       'FY Technologies designs and builds websites, CRMs, learning platforms and mobile apps for Android and iOS. One team, from the first sketch to launch and after.',
     // TODO: replace with the real inbox before launch.
     email: 'hello@fytechnologies.example',
+    phones: [
+      { label: '+91 98997 80308', tel: '+919899780308' },
+      { label: '+91 96253 51900', tel: '+919625351900' },
+    ],
+    // The number the WhatsApp button, links and brief form open a chat with.
+    whatsapp: { number: '919625351900', label: '+91 96253 51900', greeting: 'Hello FY Technologies, I’d like to talk about a project.' },
+    linkedin: 'https://www.linkedin.com/company/fy-technologies/',
     locale: 'en',
     keywords: [
       'website development company',
@@ -47,20 +54,24 @@ export const content: SiteContent = {
     learnMore: 'Learn more',
     primaryNav: 'Primary',
     breadcrumb: 'Breadcrumb',
+    newTab: 'opens in a new tab',
+    whatsapp: 'Chat on WhatsApp',
+    linkedin: 'FY Technologies on LinkedIn',
   },
 
   nav: [
-    { label: 'What we build', href: '/#build' },
-    { label: 'Services', href: '/#services' },
-    { label: 'Process', href: '/#process' },
-    { label: 'Why FY', href: '/#why' },
-    { label: 'FAQ', href: '/#faq' },
+    { label: 'What we build', href: '/work' },
+    { label: 'Services', href: '/services' },
+    { label: 'Process', href: '/process' },
+    { label: 'About', href: '/about' },
+    { label: 'FAQ', href: '/faq' },
+    { label: 'Contact', href: '/contact' },
   ],
 
   hero: {
     title: [{ text: 'Made to fit.' }, { text: 'Built to last.', chrome: true }],
     sub: 'FY Technologies designs and builds websites, CRMs, learning platforms and mobile apps for Android and iOS. One team, from the first sketch to the day it goes live, and after.',
-    secondaryCta: { label: 'See what we build', href: '/#build' },
+    secondaryCta: { label: 'See what we build', href: '/work' },
     proof: ['Websites', 'CRM', 'LMS', 'Android & iOS apps'],
   },
 
@@ -113,14 +124,14 @@ export const content: SiteContent = {
     ],
     body: 'FY Technologies is an IT services company. We design and build websites, CRMs, learning platforms and mobile apps, then look after them once they’re live. One team, one point of contact.',
     links: [
-      { label: 'All services', href: '/#services' },
-      { label: 'How we work', href: '/#process', quiet: true },
+      { label: 'All services', href: '/services' },
+      { label: 'How we work', href: '/process', quiet: true },
     ],
     support: {
       tag: 'After launch',
       label: 'Support & Maintenance',
       blurb: 'Updates, fixes and new features',
-      href: '/#process',
+      href: '/process#after-launch',
     },
   },
 
@@ -139,7 +150,7 @@ export const content: SiteContent = {
 
   work: {
     title: [{ text: 'Then the systems' }, { text: 'behind the site.', chrome: true }],
-    link: 'Talk through yours',
+    more: { label: 'See every screen', href: '/work' },
     crm: {
       title: 'Sales CRM',
       body: 'One board for every lead, follow-up and deal. Built around your stages and your reports, not someone else’s idea of them.',
@@ -236,6 +247,75 @@ export const content: SiteContent = {
     },
   },
 
+  // Real, live projects. To add one: put a 1440 x 900 picture of its first screen in public/work
+  // and add an entry here.
+  projects: {
+    title: [{ text: 'Live work,' }, { text: 'out in the open.', chrome: true }],
+    lede: 'Products we have built. Open them and click around.',
+    visit: 'Visit site',
+    items: [
+      {
+        slug: 'frze-app',
+        name: 'Frze app',
+        url: 'https://frzeapp.in/download',
+        host: 'frzeapp.in',
+        kind: 'Android app, coming soon on Google Play',
+        summary:
+          'Private one-to-one advice sessions on dating, breakups and relationships. People swipe through guides, open a profile, then talk by voice or video and pay by the minute from a wallet.',
+        tags: ['Voice and video calls', 'Per-minute billing', 'Wallet', 'Guide profiles'],
+        cta: 'Try the app preview',
+        screens: [
+          { label: 'Discover', src: '/work/frze-app-home.webp', alt: 'The Frze app home screen: a guide’s card with topics and buttons to call', width: 648, height: 1402 },
+          { label: 'Guide profile', src: '/work/frze-app-profile.webp', alt: 'A guide’s profile in the Frze app, with per-minute voice and video rates', width: 648, height: 1402 },
+          { label: 'Voice call', src: '/work/frze-app-call.webp', alt: 'A voice call in the Frze app, with a timer and mute, speaker and end buttons', width: 648, height: 1402 },
+        ],
+      },
+      {
+        slug: 'frze',
+        name: 'Frze website',
+        url: 'https://frzeapp.in/',
+        host: 'frzeapp.in',
+        kind: 'Product website',
+        summary:
+          'The website for the Frze app. It explains how sessions and pricing work, lets visitors try the app in a working preview, and carries the guide sign-up, blog, help and safety pages.',
+        tags: ['App preview', 'How it works', 'Become a guide', 'Blog'],
+        image: { src: '/work/frze.webp', alt: 'The Frze home page, with a preview of the app on a phone', width: 1440, height: 900 },
+      },
+      {
+        slug: 'uniscaler',
+        name: 'Uniscaler',
+        url: 'https://uniscaler.in/',
+        host: 'uniscaler.in',
+        kind: 'Education platform',
+        summary:
+          'A college and university discovery platform for students in India. Browse by course or city, read up on institutions and apply through a common application form.',
+        tags: ['College search', 'Common application form', 'AI assistance', 'Scholarships'],
+        image: { src: '/work/uniscaler.webp', alt: 'The Uniscaler home page, with college search and course navigation', width: 1440, height: 900 },
+      },
+      {
+        slug: 'frze-footwear',
+        name: 'FRZE Footwear',
+        url: 'https://fytechnologies.online/',
+        host: 'fytechnologies.online',
+        kind: 'Online store',
+        summary:
+          'An online footwear store for everyday sneakers, canvas shoes, loafers and slides. Shoppers browse by price or category, check the size guide and pay online.',
+        tags: ['Product catalogue', 'Shop by price', 'Size guide', 'Online payments'],
+        image: { src: '/work/frze-footwear.webp', alt: 'The FRZE footwear store home page, with a red sneaker and shop links', width: 1440, height: 900 },
+      },
+      {
+        slug: 'pixlabo',
+        name: 'Pixlabo',
+        url: 'https://pixlabo.com/',
+        host: 'pixlabo.com',
+        kind: 'Company website',
+        summary: 'The website of a New Delhi software company, covering its services, portfolio, blog and guides.',
+        tags: ['Services', 'Portfolio', 'Blog', 'Guides'],
+        image: { src: '/work/pixlabo.webp', alt: 'The Pixlabo home page, introducing the company and its services', width: 1440, height: 900 },
+      },
+    ],
+  },
+
   compare: {
     title: [{ text: 'Buy it off the shelf,' }, { text: 'or have it built?', chrome: true }],
     lede: 'Sometimes buying is the right call, and we’ll say so. This is how we help clients decide.',
@@ -262,6 +342,7 @@ export const content: SiteContent = {
 
   services: {
     title: [{ text: 'Stop stitching together' }, { text: 'tools that were never' }, { text: 'meant to talk.', chrome: true }],
+    more: { label: 'All services', href: '/services' },
     items: [
       {
         slug: 'website-development',
@@ -457,6 +538,7 @@ export const content: SiteContent = {
 
   process: {
     title: [{ text: 'From first call' }, { text: 'to live product,' }, { text: 'in five steps.', chrome: true }],
+    more: { label: 'The process in detail', href: '/process' },
     steps: [
       {
         label: 'Discovery',
@@ -500,6 +582,7 @@ export const content: SiteContent = {
 
   why: {
     title: [{ text: 'Why teams hand' }, { text: 'us the build.', chrome: true }],
+    more: { label: 'More about us', href: '/about' },
     tiles: [
       {
         title: 'One team for the whole thing.',
@@ -535,6 +618,7 @@ export const content: SiteContent = {
 
   faq: {
     title: [{ text: 'Questions we' }, { text: 'hear first.', chrome: true }],
+    more: { label: 'All questions', href: '/faq' },
     items: [
       {
         q: 'How long does a project take?',
@@ -567,6 +651,7 @@ export const content: SiteContent = {
     title: [{ text: 'Got something' }, { text: 'that needs' }, { text: 'building?', chrome: true }],
     lede: 'Tell us what you have in mind. We’ll come back with questions, a rough plan and an honest view of what it will take.',
     secondary: 'Email us instead',
+    whatsapp: 'Chat on WhatsApp',
   },
 
   footer: {
@@ -585,19 +670,265 @@ export const content: SiteContent = {
       {
         title: 'Company',
         links: [
-          { label: 'What we build', href: '/#build' },
+          { label: 'What we build', href: '/work' },
+          { label: 'Process', href: '/process' },
+          { label: 'About', href: '/about' },
           { label: 'Buy or build', href: '/#compare' },
-          { label: 'Process', href: '/#process' },
-          { label: 'Why FY', href: '/#why' },
-          { label: 'FAQ', href: '/#faq' },
+          { label: 'FAQ', href: '/faq' },
         ],
       },
       {
         title: 'Contact',
-        links: [{ label: 'Start a project', href: '/#contact', brief: true }],
+        links: [
+          { label: 'Start a project', href: '/contact', brief: true },
+          { label: 'Contact', href: '/contact' },
+        ],
       },
     ],
     copyright: 'FY Technologies. All rights reserved.',
+  },
+
+  // The standalone pages behind the navigation. Each has its own content; the home page only previews them.
+  pages: {
+    services: {
+      path: '/services',
+      crumb: 'Services',
+      seo: {
+        title: 'Services',
+        description:
+          'Website, CRM, LMS, Android and iOS app development from FY Technologies. See what each service covers and how they are built to work together.',
+      },
+      hero: {
+        title: [{ text: 'Five services.' }, { text: 'One team behind them.', chrome: true }],
+        lede: 'Websites, CRMs, learning platforms and apps for Android and iOS. Take one on its own, or have them built to work together from the first day.',
+      },
+      together: {
+        title: [{ text: 'Better when' }, { text: 'they’re joined up.', chrome: true }],
+        lede: 'Most projects start with one of these and grow. Because the same team builds all of them, the joins are planned, not patched.',
+        items: [
+          { title: 'Website + CRM', body: 'An enquiry form that drops each lead into the pipeline with its source attached, so nobody retypes anything.' },
+          { title: 'CRM + mobile app', body: 'Sales and field staff update a deal from their phone, and the office sees it the same minute.' },
+          { title: 'LMS + mobile app', body: 'Learners start a lesson on a laptop and finish it on the bus, with progress kept in step.' },
+          { title: 'Website + LMS', body: 'A course catalogue people can find on search, with payment and enrolment in one sitting.' },
+        ],
+      },
+      engage: {
+        title: [{ text: 'Three ways' }, { text: 'to start.', chrome: true }],
+        items: [
+          { title: 'A new build', body: 'You have an idea or a brief. We take it from discovery to launch, in stages you can use along the way.' },
+          { title: 'A takeover', body: 'Something exists but is stuck, slow or half finished. We review the code and tell you plainly whether to fix it or rebuild it.' },
+          { title: 'Ongoing support', body: 'The product is live and needs looking after: fixes, updates, new features and someone to call.' },
+        ],
+        more: { label: 'How a project runs', href: '/process' },
+      },
+    },
+
+    work: {
+      path: '/work',
+      crumb: 'What we build',
+      seo: {
+        title: 'What We Build',
+        description:
+          'Live projects by FY Technologies, and the kinds of product we build shown screen by screen: websites, sales CRMs, learning platforms and mobile apps.',
+      },
+      hero: {
+        title: [{ text: 'What we build,' }, { text: 'screen by screen.', chrome: true }],
+        lede: 'Live projects first, then four kinds of product shown the way your team and your customers would see them. The sample screens further down are illustrative. Yours would be designed around your business.',
+      },
+      items: [
+        {
+          key: 'website',
+          title: [{ text: 'Websites that' }, { text: 'earn their keep.', chrome: true }],
+          body: 'The frame below scrolls through a sample site for an architecture studio. Yours starts from a blank page: structure first, then design, then the content your customers came for.',
+          points: [
+            'A first screen that says what you do and what to do next',
+            'Pages your team can edit without a developer',
+            'Fast on a phone and readable by search engines',
+          ],
+          link: { label: 'Website development', href: '/services/website-development' },
+        },
+        {
+          key: 'crm',
+          title: [{ text: 'A CRM your team' }, { text: 'will open.', chrome: true }],
+          body: 'This board is a sample pipeline. Leads come in on the left and move right as your team works them, with follow-ups that show up before anyone forgets.',
+          points: [
+            'Every lead has an owner and a next step',
+            'Stages named the way your team talks',
+            'The numbers managers ask for, without asking',
+          ],
+          link: { label: 'CRM development', href: '/services/crm-development' },
+        },
+        {
+          key: 'lms',
+          title: [{ text: 'Courses that run' }, { text: 'on their own.', chrome: true }],
+          body: 'A sample lesson screen. The video on one side, the module on the other, and the learner always knows what comes next.',
+          points: [
+            'Lessons in order, with progress saved',
+            'Quizzes that mark themselves',
+            'Certificates issued when the work is done',
+          ],
+          link: { label: 'LMS development', href: '/services/lms-development' },
+        },
+        {
+          key: 'apps',
+          title: [{ text: 'One product,' }, { text: 'two platforms.', chrome: true }],
+          body: 'The same day planner on Android and on iOS. Shared logic underneath, with navigation and controls that follow each platform.',
+          points: [
+            'Each platform behaves the way its users expect',
+            'Still useful when the signal drops',
+            'Published under your own store accounts',
+          ],
+          link: { label: 'Android apps', href: '/services/android-app-development' },
+        },
+      ],
+      also: {
+        title: [{ text: 'And the parts' }, { text: 'around them.', chrome: true }],
+        items: [
+          { title: 'Customer portals', body: 'A login where your customers check orders, invoices and tickets without ringing you.' },
+          { title: 'Admin dashboards', body: 'One screen for the numbers you look at every morning, pulled from the systems you already run.' },
+          { title: 'Booking systems', body: 'Appointments, slots and reminders, with the calendar kept straight for you.' },
+          { title: 'Payment gateways', body: 'Online payments wired in, with receipts, invoices and refunds handled.' },
+          { title: 'Notifications', body: 'Email, SMS and push messages sent at the right moment, to the right person.' },
+          { title: 'Integrations', body: 'Your accounting, email and messaging tools connected, so data moves without copy and paste.' },
+        ],
+      },
+    },
+
+    process: {
+      path: '/process',
+      crumb: 'Process',
+      seo: {
+        title: 'How We Work',
+        description:
+          'How a project runs at FY Technologies: discovery, a written scope, clickable designs, staged builds and support after launch, with what you get at each step.',
+      },
+      hero: {
+        title: [{ text: 'How a project' }, { text: 'runs with us.', chrome: true }],
+        lede: 'Five steps from the first call to a live product. At each one you know what you’re getting, what we need from you and what happens next.',
+      },
+      stepsTitle: [{ text: 'Five steps,' }, { text: 'nothing hidden.', chrome: true }],
+      labels: { get: 'You get', need: 'From you' },
+      details: [
+        { get: 'A short written summary of what we heard, and the questions still open.', need: 'An hour or two with the people who will use it.' },
+        { get: 'Screens, features, timeline and cost in one document, split into releases.', need: 'A decision on what goes into the first release.' },
+        { get: 'A clickable prototype of the real screens.', need: 'Feedback from the people who will use it, not only the people paying for it.' },
+        { get: 'A working link or build at the end of each round.', need: 'A few minutes to try it and tell us what’s off.' },
+        { get: 'A live product, the accounts in your name and a handover walkthrough.', need: 'Someone on your side who owns it day to day.' },
+      ],
+      working: {
+        title: [{ text: 'What it’s like' }, { text: 'to work with us.', chrome: true }],
+        items: [
+          { title: 'One point of contact', body: 'You talk to one person who knows the whole project, not a different name every week.' },
+          { title: 'Progress you can open', body: 'Every round ends with a link or a build you can try yourself, on a real screen or a real phone.' },
+          { title: 'Changes in writing', body: 'If the scope has to move, you get the reason, the cost and the effect on the date before we touch it.' },
+          { title: 'Nothing held back', body: 'Code, designs and accounts sit in your name while we work, not handed over at the end.' },
+        ],
+      },
+      after: {
+        title: [{ text: 'After launch,' }, { text: 'we stay on.', chrome: true }],
+        lede: 'Software needs looking after. Support covers the things that would otherwise land on your desk.',
+        items: [
+          'Fixes when something breaks',
+          'Security and operating system updates',
+          'Performance and uptime checks',
+          'New features as the business changes',
+        ],
+      },
+      faqTitle: [{ text: 'Before' }, { text: 'you ask.', chrome: true }],
+      faq: [
+        { q: 'How involved do we need to be?', a: 'More at the start, less as it goes. Discovery and design need your people in the room. During the build, a few minutes at the end of each round to try the latest version is usually enough.' },
+        { q: 'What if the scope changes midway?', a: 'It usually does, a little. We write down what is changing, what it costs and what it does to the date, and you decide before any work starts on it.' },
+        { q: 'Can we start small?', a: 'Yes, and we often suggest it. The scope is split into releases, so the most useful part ships first and the rest follows once it has proved itself.' },
+        { q: 'What do you need from us to begin?', a: 'A conversation. A written brief helps but is not required. We ask about the business, the people who will use the product and what a good result looks like.' },
+      ],
+    },
+
+    about: {
+      path: '/about',
+      crumb: 'About',
+      seo: {
+        title: 'About',
+        description:
+          'FY Technologies is an IT services company that designs, builds and looks after websites, CRMs, learning platforms and mobile apps. How we work and what we hold to.',
+      },
+      hero: {
+        title: [{ text: 'One team for' }, { text: 'the whole build.', chrome: true }],
+        lede: 'FY Technologies is an IT services company. We design, build and look after websites, CRMs, learning platforms and mobile apps for businesses that want software fitted to how they work.',
+      },
+      statement: [
+        { text: 'We’d rather build' },
+        { text: 'one thing properly', chrome: true },
+        { text: 'than five things nearly.' },
+      ],
+      // TODO: add the real company story here: when it started, where it is based, who is on the team.
+      body: [
+        'Most of the software problems we get called in to fix aren’t technical. A site was built without asking who would update it. A CRM was bought before anyone agreed what a lead was. An app was started on one platform with no plan for the other.',
+        'So we start with the people who will use the thing, write down what we are going to build, and keep the same team on it from the first sketch to long after launch.',
+      ],
+      values: {
+        title: [{ text: 'What we' }, { text: 'hold to.', chrome: true }],
+        items: [
+          { title: 'Say it plainly.', body: 'If something won’t work, we tell you. If buying a standard tool is the better call, we tell you that too.' },
+          { title: 'Write it down.', body: 'Scope, price and dates are on paper before work starts, and changes are agreed the same way.' },
+          { title: 'Show, don’t report.', body: 'You judge progress by opening the product, not by reading a status update.' },
+          { title: 'Hand it over.', body: 'Code, designs, accounts and data are yours. We build so that another team could pick it up.' },
+          { title: 'Test on the real thing.', body: 'Real phones, real browsers, slow networks. The way your customers will meet it.' },
+          { title: 'Stay after launch.', body: 'The team that built it is the team that looks after it.' },
+        ],
+      },
+      never: {
+        title: [{ text: 'What you won’t' }, { text: 'get from us.', chrome: true }],
+        items: [
+          'A template with your logo dropped in',
+          'A different contact every week',
+          'A bill for changes nobody agreed',
+          'Silence after the launch',
+        ],
+      },
+    },
+
+    faq: {
+      path: '/faq',
+      crumb: 'FAQ',
+      seo: {
+        title: 'Frequently Asked Questions',
+        description:
+          'Answers to the questions FY Technologies hears most: timelines, cost, ownership and support, plus specifics on websites, CRMs, learning platforms and mobile apps.',
+      },
+      hero: {
+        title: [{ text: 'Questions,' }, { text: 'answered plainly.', chrome: true }],
+        lede: 'The things people ask before they start a project with us. If yours isn’t here, ask it directly and a person will answer.',
+      },
+      generalTitle: [{ text: 'The' }, { text: 'basics.', chrome: true }],
+      workingTitle: [{ text: 'Working' }, { text: 'together.', chrome: true }],
+      serviceMore: 'About this service',
+    },
+
+    contact: {
+      path: '/contact',
+      crumb: 'Contact',
+      seo: {
+        title: 'Contact',
+        description:
+          'Start a project with FY Technologies. Send a short brief about the website, CRM, learning platform or app you need and we will reply with questions and next steps.',
+      },
+      hero: {
+        title: [{ text: 'Tell us what' }, { text: 'needs building.', chrome: true }],
+        lede: 'A few lines is plenty. Say what you have in mind and we’ll come back with questions, a rough plan and an honest view of what it will take.',
+      },
+      emailLabel: 'Email us',
+      whatsappLabel: 'WhatsApp',
+      phoneLabel: 'Call us',
+      next: {
+        title: 'What happens next',
+        steps: [
+          { title: 'We reply with questions', body: 'A handful, to understand the business and who will use the product.' },
+          { title: 'We talk it through', body: 'A call with the people involved, to agree what a good result looks like.' },
+          { title: 'You get a written scope', body: 'Screens, features, timeline and cost, split into releases, before you commit to anything.' },
+        ],
+      },
+      formTitle: 'Send a brief',
+    },
   },
 
   brief: {
@@ -618,6 +949,10 @@ export const content: SiteContent = {
     mailFallback: 'Your email app should open with the brief filled in. If it doesn’t, write to',
     failed: 'That didn’t go through. Please try again, or write to',
     subject: 'Project brief',
+    whatsapp: 'Send on WhatsApp',
+    whatsappSent: 'WhatsApp should open with your brief typed in. Press send there and it reaches us.',
+    whatsappInvalid: 'Please add your name and a line about the project.',
+    whatsappFallback: 'We couldn’t take the brief here just now. Press “Send on WhatsApp” and it will reach us.',
   },
 
   notFound: {

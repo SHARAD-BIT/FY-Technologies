@@ -9,7 +9,7 @@ const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().sli
  *
  * Delivery: set BRIEF_WEBHOOK_URL (a Slack/Zapier/Make webhook, or your own endpoint) and
  * each brief is forwarded there as JSON. Without it the route still validates the brief and
- * answers { delivered: false }, and the form falls back to opening the visitor's email app.
+ * answers { delivered: false }, and the form falls back to WhatsApp or the visitor's email app.
  */
 export async function POST(req: Request) {
   let body: Record<string, unknown>;

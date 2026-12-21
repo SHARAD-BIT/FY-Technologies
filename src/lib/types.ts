@@ -4,6 +4,76 @@ export type Line = { text: string; chrome?: boolean };
 export type TextPart = { text: string; chrome?: boolean; strong?: boolean };
 export type NavLink = { label: string; href: string };
 export type Faq = { q: string; a: string };
+export type Item = { title: string; body: string };
+
+/** A product that is live and can be visited. */
+export interface Project {
+  slug: string;
+  name: string;
+  url: string;
+  /** The address as shown in the browser frame. */
+  host: string;
+  kind: string;
+  summary: string;
+  tags: string[];
+  /** A website: one picture of its first screen, shown in a browser frame. */
+  image?: ProjectImage;
+  /** An app: its screens, shown in phone frames. Each has a short label. */
+  screens?: (ProjectImage & { label: string })[];
+  /** Link text, when the default "Visit site" does not fit. */
+  cta?: string;
+}
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** What every standalone page has: where it lives, its search listing and its opening screen. */
+export interface PageBase {
+  path: string;
+  /** Short name used in the breadcrumb. */
+  crumb: string;
+  seo: { title: string; description: string };
+  hero: { title: Line[]; lede: string };
+}
+
+export interface Pages {
+  services: PageBase & {
+    together: { title: Line[]; lede: string; items: Item[] };
+    engage: { title: Line[]; items: Item[]; more: NavLink };
+  };
+  work: PageBase & {
+    items: { key: 'website' | 'crm' | 'lms' | 'apps'; title: Line[]; body: string; points: string[]; link: NavLink }[];
+    also: { title: Line[]; items: Item[] };
+  };
+  process: PageBase & {
+    stepsTitle: Line[];
+    labels: { get: string; need: string };
+    /** One entry per step in `process.steps`, in the same order. */
+    details: { get: string; need: string }[];
+    working: { title: Line[]; items: Item[] };
+    after: { title: Line[]; lede: string; items: string[] };
+    faqTitle: Line[];
+    faq: Faq[];
+  };
+  about: PageBase & {
+    statement: TextPart[];
+    body: string[];
+    values: { title: Line[]; items: Item[] };
+    never: { title: Line[]; items: string[] };
+  };
+  faq: PageBase & { generalTitle: Line[]; workingTitle: Line[]; serviceMore: string };
+  contact: PageBase & {
+    emailLabel: string;
+    whatsappLabel: string;
+    phoneLabel: string;
+    next: { title: string; steps: Item[] };
+    formTitle: string;
+  };
+}
 
 export interface Service {
   slug: string;
@@ -78,6 +148,12 @@ export interface SiteContent {
     rest: string;
     description: string;
     email: string;
+    /** Numbers people can call. `label` is what is shown, `tel` is the full number for the link. */
+    phones: { label: string; tel: string }[];
+    /** The WhatsApp number (digits only, with country code) and the message a new chat starts with. */
+    whatsapp?: { number: string; label: string; greeting: string };
+    /** The company page on LinkedIn. */
+    linkedin?: string;
     locale: string;
     keywords: string[];
   };
@@ -92,6 +168,9 @@ export interface SiteContent {
     learnMore: string;
     primaryNav: string;
     breadcrumb: string;
+    newTab: string;
+    whatsapp: string;
+    linkedin: string;
   };
   nav: NavLink[];
   hero: { title: Line[]; sub: string; secondaryCta: NavLink; proof: string[] };
@@ -106,11 +185,12 @@ export interface SiteContent {
   pain: { big: TextPart[]; small: { before: string; underline: string; after: string }; cta: string };
   work: {
     title: Line[];
-    link: string;
+    more: NavLink;
     crm: { title: string; body: string; features: string[]; demo: CrmDemo };
     lms: { title: string; body: string; features: string[]; demo: LmsDemo };
     apps: { title: string; body: string; features: string[]; demo: AppsDemo };
   };
+  projects: { title: Line[]; lede: string; visit: string; items: Project[] };
   compare: {
     title: Line[];
     lede: string;
@@ -120,7 +200,7 @@ export interface SiteContent {
     rows: { label: string; a: string; b: string }[];
     link: string;
   };
-  services: { title: Line[]; items: Service[] };
+  services: { title: Line[]; more: NavLink; items: Service[] };
   servicePage: {
     services: string;
     includesTitle: Line[];
@@ -129,15 +209,17 @@ export interface SiteContent {
     relatedTitle: Line[];
     allServices: string;
   };
-  process: { title: Line[]; steps: { label: string; title: string; body: string }[] };
+  process: { title: Line[]; more: NavLink; steps: { label: string; title: string; body: string }[] };
   proof: { ghost: string; lead: Line[]; body: string; stats: { value: string; label: string; body: string }[] };
   why: {
     title: Line[];
-    tiles: { title: string; body: string }[];
+    more: NavLink;
+    tiles: Item[];
     log: { command: string; version: string; rows: { label: string; status: string }[] };
   };
-  faq: { title: Line[]; items: Faq[] };
-  cta: { title: Line[]; lede: string; secondary: string };
+  faq: { title: Line[]; more: NavLink; items: Faq[] };
+  pages: Pages;
+  cta: { title: Line[]; lede: string; secondary: string; whatsapp: string };
   footer: { line: string; columns: { title: string; links: (NavLink & { brief?: boolean })[] }[]; copyright: string };
   brief: {
     title: string;
@@ -157,6 +239,10 @@ export interface SiteContent {
     mailFallback: string;
     failed: string;
     subject: string;
+    whatsapp: string;
+    whatsappSent: string;
+    whatsappInvalid: string;
+    whatsappFallback: string;
   };
   notFound: { seoTitle: string; title: Line[]; body: string; cta: string };
 }

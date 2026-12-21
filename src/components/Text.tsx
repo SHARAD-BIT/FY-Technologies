@@ -39,11 +39,11 @@ export function Scrub({ parts }: { parts: TextPart[] }) {
 
 /**
  * A link that opens the project brief. BriefDialog catches the click before the router does;
- * without JavaScript it is a plain link to the contact section.
+ * without JavaScript it is a plain link to the contact page.
  */
 export function BriefLink({ className, preset, children }: { className?: string; preset?: string; children: ReactNode }) {
   return (
-    <Link className={className} href="/#contact" data-brief={preset ?? ''}>
+    <Link className={className} href="/contact" data-brief={preset ?? ''}>
       {children}
     </Link>
   );
