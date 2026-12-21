@@ -47,9 +47,7 @@ export default function Nav({ mark, rest, links, cta, labels }: Props) {
       <header className={hidden && !open ? 'nav hide' : 'nav'} id="nav">
         <div className="nav-bar glass">
           <Link className="logo" href="/" title={labels.home} onClick={close}>
-            <Image src="/logo.png" alt="" width={34} height={34} className="logo-mark" priority />
-            <b>{mark}</b>{' '}
-            <span>{rest}</span>
+            <Image src="/fy-mark.png" alt={`${mark} ${rest}`} width={426} height={279} sizes="52px" className="logo-img" priority />
           </Link>
           <nav className="nav-links" aria-label={labels.primary}>
             {links.map((l) => (

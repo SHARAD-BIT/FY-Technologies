@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FY Technologies website
 
-## Getting Started
+The company site, built with Next.js 16 (App Router, React 19). Every word on every page comes from a JSON API, and the pages are prerendered so they load fast and search engines get complete HTML.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then set NEXT_PUBLIC_SITE_URL
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run lint` runs ESLint.
 
-## Learn More
+## Settings
 
-To learn more about Next.js, take a look at the following resources:
+Set these in `.env.local` for development, or in the hosting dashboard for production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Needed | What it does |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Yes, before `npm run build` | The public address of the site. Canonical URLs, `sitemap.xml`, `robots.txt` and share images are built from it. |
+| `CONTENT_API_URL` | No | An external backend or CMS that serves the same JSON as the built-in `/api` routes. Leave unset to use the built-in API. |
+| `BRIEF_WEBHOOK_URL` | No | Where "Start a project" briefs are sent, as a JSON POST (Slack, Zapier, Make, or your own endpoint). Without it, the form opens the visitor's email app instead. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How content reaches the page
 
-## Deploy on Vercel
+```
+src/data/content.ts  ->  /api/content, /api/services  ->  src/lib/api.ts  ->  pages
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. `src/data/content.ts` is the content store. All copy, service details, FAQs, SEO titles and descriptions live there. The shape is defined in `src/lib/types.ts`.
+2. The route handlers in `src/app/api/` serve that store as JSON.
+3. `src/lib/api.ts` fetches the JSON over HTTP and caches it for an hour. Pages and metadata only ever read content through it.
+4. Server components render the result. Nothing is hard-coded in the components.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### API endpoints
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/content` | Everything |
+| `GET /api/content/:section` | One section, for example `hero`, `faq`, `footer` |
+| `GET /api/services` | All services |
+| `GET /api/services/:slug` | One service, for example `crm-development` |
+| `POST /api/brief` | Accepts the "Start a project" form |
+
+### One thing to know about builds
+
+During `npm run build` the site's own server is not running, so the built-in API cannot be reached. The build then reads the content store directly and logs `[content] API unreachable, using local store`. This is expected. Once the site is running, the hourly refresh goes through the API.
+
+If `CONTENT_API_URL` points at a separate backend, that backend is used at build time too, and the message does not appear.
+
+### Changing content
+
+- **Using the built-in API:** edit `src/data/content.ts` and redeploy.
+- **Using your own backend:** serve the same JSON at `/api/content`, `/api/services` and `/api/services/:slug`, then set `CONTENT_API_URL`. Changes show up within an hour without a redeploy.
+
+To add a service, add an entry to `services` in the content store. Its page, sitemap entry, share image and structured data are created from it.
+
+## Pages
+
+| Route | File |
+| --- | --- |
+| `/` | `src/app/page.tsx` |
+| `/services/:slug` (five pages) | `src/app/services/[slug]/page.tsx` |
+| 404 | `src/app/not-found.tsx` |
+
+Sections of the home page are in `src/components/sections/`. Styles are in `src/app/globals.css`.
+
+Four components run in the browser: `Nav` (menu, hide on scroll), `HeroCanvas` (the animated background), `BriefDialog` (the form) and `SiteEffects` (scroll and hover effects). Everything else is rendered on the server.
+
+## SEO
+
+- Title, description, canonical URL, Open Graph and Twitter tags on every page, from the content API.
+- `sitemap.xml`, `robots.txt` (blocks `/api/`) and a web manifest, generated by `src/app/sitemap.ts`, `robots.ts` and `manifest.ts`.
+- Share images generated per page (`opengraph-image.tsx`).
+- Structured data: Organization and WebSite on every page, FAQPage on the home page, Service, BreadcrumbList and FAQPage on service pages (`src/lib/seo.ts`).
+- Unknown service addresses return a real 404 status (`src/proxy.ts`).
+- Fonts are self-hosted through `next/font`, so there is no request to Google Fonts.
+
+## Before launch
+
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain and rebuild.
+- [ ] Replace the placeholder email `hello@fytechnologies.example` in `src/data/content.ts`. Until then the email is left out of the structured data.
+- [ ] Set `BRIEF_WEBHOOK_URL` so briefs arrive somewhere, or accept the email-app fallback.
+- [ ] Read through the service page copy in `src/data/content.ts`. It is a first draft written without client names, numbers or testimonials, so add real ones where you have them.
+- [ ] After deploying, submit `sitemap.xml` in Google Search Console and check the live site with PageSpeed Insights.
