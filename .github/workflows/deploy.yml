@@ -1,0 +1,98 @@
+name: Deploy FY Technologies to MilesWeb VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: fytechnologies-deploy
+  cancel-in-progress: false
+
+env:
+  SERVER_IP: '103.212.120.182'
+  SERVER_USER: 'root'
+  SERVER_PORT: '22'
+  APP_DIR: '/var/www/fytechnologies'
+  APP_NAME: 'fytechnologies'
+
+jobs:
+  deploy:
+    name: Build & Deploy to MilesWeb VPS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Secret DEPLOY_SSH_KEY is missing. Add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Verify SSH Connection to MilesWeb VPS
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+              -p ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=15 \
+              "${SERVER_USER}@${SERVER_IP}" "echo 'Connected as' \$(whoami) 'on' \$(hostname)"
+
+      - name: Package Code Bundle
+        run: |
+          tar --warning=no-file-changed \
+            -czf /tmp/fytechnologies-update.tar.gz \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='.next' \
+            --exclude='.env*' \
+            .
+          echo "Bundle size: $(ls -lh /tmp/fytechnologies-update.tar.gz | awk '{print $5}')"
+
+      - name: Upload Bundle to Server
+        run: |
+          scp -i ~/.ssh/id_ed25519 \
+              -P ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=30 \
+              /tmp/fytechnologies-update.tar.gz "${SERVER_USER}@${SERVER_IP}:/tmp/fytechnologies-update.tar.gz"
+
+      - name: Install, Build & Reload PM2 on Server
+        run: |
+          ssh -i ~/.ssh/id_ed25519 \
+              -P ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=30 \
+              "${SERVER_USER}@${SERVER_IP}" "
+            set -e
+            mkdir -p \"${APP_DIR}\"
+            tar -xzf /tmp/fytechnologies-update.tar.gz -C \"${APP_DIR}\"
+            rm -f /tmp/fytechnologies-update.tar.gz
+
+            cd \"${APP_DIR}\"
+            npm ci
+            NODE_ENV=production npx next build --webpack
+
+            if pm2 describe \"${APP_NAME}\" >/dev/null 2>&1; then
+              pm2 reload \"${APP_NAME}\" --update-env || pm2 restart \"${APP_NAME}\" --update-env
+            else
+              pm2 start ecosystem.config.cjs
+            fi
+            pm2 save
+
+            sleep 3
+            curl -sf -o /dev/null http://127.0.0.1:3003/
+            echo 'Deploy succeeded and http://127.0.0.1:3003/ returned 200 OK'
+          "
