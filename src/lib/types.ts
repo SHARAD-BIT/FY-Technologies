@@ -34,6 +34,8 @@ export interface ProjectImage {
 /** What every standalone page has: where it lives, its search listing and its opening screen. */
 export interface PageBase {
   path: string;
+  /** Day this page's content last changed (YYYY-MM-DD). Bump it when you edit the page: it is the page's lastmod in sitemap.xml. */
+  updated?: string;
   /** Short name used in the breadcrumb. */
   crumb: string;
   seo: { title: string; description: string };
@@ -77,6 +79,8 @@ export interface Pages {
 
 export interface Service {
   slug: string;
+  /** Day this service's content last changed (YYYY-MM-DD); its lastmod in sitemap.xml. */
+  updated?: string;
   name: string;
   /** Value ticked in the brief form when the visitor comes from this service. */
   briefValue: string;
@@ -157,7 +161,8 @@ export interface SiteContent {
     locale: string;
     keywords: string[];
   };
-  seo: { title: string; titleTemplate: string; description: string; ogTitle: Line[]; ogTagline: string };
+  /** `updated` is the day the home page's content last changed (YYYY-MM-DD); its lastmod in sitemap.xml. */
+  seo: { title: string; titleTemplate: string; updated?: string; description: string; ogTitle: Line[]; ogTagline: string };
   ui: {
     startProject: string;
     openMenu: string;

@@ -37,6 +37,7 @@ export const content: SiteContent = {
   seo: {
     title: 'FY Technologies | Website, CRM, LMS and Mobile App Development',
     titleTemplate: '%s | FY Technologies',
+    updated: '2026-12-21',
     description:
       'FY Technologies builds websites, custom CRMs, learning platforms and Android and iOS apps. One team designs it, builds it and looks after it once it is live.',
     ogTitle: [{ text: 'Made to fit.' }, { text: 'Built to last.', chrome: true }],
@@ -345,6 +346,7 @@ export const content: SiteContent = {
     items: [
       {
         slug: 'website-development',
+        updated: '2026-12-21',
         name: 'Website Development',
         briefValue: 'Website',
         cell: { tag: 'Web', label: 'Website Development', blurb: 'Sites and stores that turn visits into enquiries' },
@@ -381,6 +383,7 @@ export const content: SiteContent = {
       },
       {
         slug: 'crm-development',
+        updated: '2026-12-21',
         name: 'CRM Development',
         briefValue: 'CRM',
         cell: { tag: 'Sales', label: 'CRM Development', blurb: 'Leads, follow-ups and reports in one place' },
@@ -417,6 +420,7 @@ export const content: SiteContent = {
       },
       {
         slug: 'lms-development',
+        updated: '2026-12-21',
         name: 'LMS Development',
         briefValue: 'LMS',
         cell: { tag: 'Learning', label: 'LMS Development', blurb: 'Courses, quizzes and certificates' },
@@ -453,6 +457,7 @@ export const content: SiteContent = {
       },
       {
         slug: 'android-app-development',
+        updated: '2026-12-21',
         name: 'Android App Development',
         briefValue: 'Android app',
         cell: { tag: 'Android', label: 'Android Apps', blurb: 'Built for the phones people really own' },
@@ -489,6 +494,7 @@ export const content: SiteContent = {
       },
       {
         slug: 'ios-app-development',
+        updated: '2026-12-21',
         name: 'iOS App Development',
         briefValue: 'iOS app',
         cell: { tag: 'iOS', label: 'iOS Apps', blurb: 'For iPhone and iPad, through App Store review' },
@@ -691,6 +697,7 @@ export const content: SiteContent = {
   pages: {
     services: {
       path: '/services',
+      updated: '2026-12-21',
       crumb: 'Services',
       seo: {
         title: 'Services',
@@ -724,6 +731,7 @@ export const content: SiteContent = {
 
     work: {
       path: '/work',
+      updated: '2026-12-21',
       crumb: 'What we build',
       seo: {
         title: 'What We Build',
@@ -795,6 +803,7 @@ export const content: SiteContent = {
 
     process: {
       path: '/process',
+      updated: '2026-12-21',
       crumb: 'Process',
       seo: {
         title: 'How We Work',
@@ -844,6 +853,7 @@ export const content: SiteContent = {
 
     about: {
       path: '/about',
+      updated: '2026-12-21',
       crumb: 'About',
       seo: {
         title: 'About',
@@ -888,6 +898,7 @@ export const content: SiteContent = {
 
     faq: {
       path: '/faq',
+      updated: '2026-12-21',
       crumb: 'FAQ',
       seo: {
         title: 'Frequently Asked Questions',
@@ -905,6 +916,7 @@ export const content: SiteContent = {
 
     contact: {
       path: '/contact',
+      updated: '2026-12-24',
       crumb: 'Contact',
       seo: {
         title: 'Contact',
