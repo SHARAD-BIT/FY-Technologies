@@ -14,8 +14,7 @@ export const content: SiteContent = {
     rest: 'Technologies',
     description:
       'FY Technologies designs and builds websites, CRMs, learning platforms and mobile apps for Android and iOS. One team, from the first sketch to launch and after.',
-    // TODO: replace with the real inbox before launch.
-    email: 'hello@fytechnologies.example',
+    email: 'fytechnologies01@gmail.com',
     phones: [
       { label: '+91 98997 80308', tel: '+919899780308' },
       { label: '+91 96253 51900', tel: '+919625351900' },
