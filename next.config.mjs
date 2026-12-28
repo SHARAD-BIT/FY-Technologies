@@ -13,6 +13,8 @@ const nextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Used only on the server, to send the forms' email. Load it with Node, not the bundler.
+  serverExternalPackages: ['nodemailer'],
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

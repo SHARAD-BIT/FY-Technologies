@@ -1,4 +1,5 @@
 import { content } from '@/data/content';
+import { mailConfigured, oneLine, sendMail } from '@/lib/mail';
 
 type Brief = { name: string; email: string; company: string; needs: string[]; message: string };
 
@@ -8,7 +9,8 @@ const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().sli
  * POST /api/brief  ->  receives the "Start a project" form.
  *
  * Delivery: set BRIEF_WEBHOOK_URL (a Slack/Zapier/Make webhook, or your own endpoint) and
- * each brief is forwarded there as JSON. Without it the route still validates the brief and
+ * each brief is forwarded there as JSON. Otherwise, with mail settings (src/lib/mail.ts), the
+ * brief is emailed to the company inbox. With neither, the route still validates the brief and
  * answers { delivered: false }, and the form falls back to WhatsApp or the visitor's email app.
  */
 export async function POST(req: Request) {
@@ -38,7 +40,24 @@ export async function POST(req: Request) {
   if (fields.length) return Response.json({ ok: false, error: 'Missing or invalid fields', fields }, { status: 422 });
 
   const webhook = process.env.BRIEF_WEBHOOK_URL;
-  if (!webhook) return Response.json({ ok: true, delivered: false });
+  if (!webhook) {
+    if (!mailConfigured()) return Response.json({ ok: true, delivered: false });
+    const c = content.brief;
+    const lines = [`${c.name}: ${oneLine(brief.name)}`, `${c.email}: ${oneLine(brief.email)}`];
+    if (brief.company) lines.push(`${c.company}: ${oneLine(brief.company)}`);
+    if (brief.needs.length) lines.push(`${c.needLabel} ${brief.needs.join(', ')}`);
+    try {
+      await sendMail({
+        subject: `${c.subject}: ${brief.needs.length ? brief.needs.join(', ') : brief.name}`,
+        text: [...lines, '', brief.message].join('\n'),
+        replyTo: brief.email,
+      });
+      return Response.json({ ok: true, delivered: true });
+    } catch (err) {
+      console.error('[brief] email failed:', (err as Error).message);
+      return Response.json({ ok: false, error: 'Delivery failed' }, { status: 502 });
+    }
+  }
 
   try {
     const res = await fetch(webhook, {

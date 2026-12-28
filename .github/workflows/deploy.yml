@@ -68,6 +68,39 @@ jobs:
               -o ConnectTimeout=30 \
               /tmp/fytechnologies-update.tar.gz "${SERVER_USER}@${SERVER_IP}:/tmp/fytechnologies-update.tar.gz"
 
+      # The forms send email with these. They live in GitHub secrets, never in the repository:
+      # this step writes them to a private env file on the server, which Next.js reads on start.
+      - name: Upload Mail Settings
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then
+            echo "::warning::Secrets SMTP_USER and SMTP_PASS are not set, so the forms cannot send email. Add them under Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          umask 077
+          printf "SMTP_USER='%s'\nSMTP_PASS='%s'\n" "$SMTP_USER" "$SMTP_PASS" > /tmp/fytechnologies-mail.env
+          ssh -i ~/.ssh/id_ed25519 \
+              -p ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=30 \
+              "${SERVER_USER}@${SERVER_IP}" "mkdir -p \"${APP_DIR}\""
+          scp -i ~/.ssh/id_ed25519 \
+              -P ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=30 \
+              /tmp/fytechnologies-mail.env "${SERVER_USER}@${SERVER_IP}:${APP_DIR}/.env.production.local"
+          ssh -i ~/.ssh/id_ed25519 \
+              -p ${SERVER_PORT} \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=30 \
+              "${SERVER_USER}@${SERVER_IP}" "chmod 600 \"${APP_DIR}/.env.production.local\""
+          rm -f /tmp/fytechnologies-mail.env
+
       - name: Install, Build & Reload PM2 on Server
         run: |
           ssh -i ~/.ssh/id_ed25519 \

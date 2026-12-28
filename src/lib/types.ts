@@ -78,6 +78,40 @@ export interface Pages {
     /** The sentence around the email address: "<applyBefore> name@company.com <applyAfter>". */
     applyBefore: string;
     applyAfter: string;
+    /** The application form an Apply button opens. Its title is followed by the position. */
+    form: {
+      title: string;
+      sub: string;
+      fields: {
+        name: string;
+        email: string;
+        phone: string;
+        city: string;
+        experience: string;
+        notice: string;
+        currentCtc: string;
+        expectedCtc: string;
+        company: string;
+        link: string;
+        resume: string;
+        message: string;
+      };
+      experienceOptions: string[];
+      noticeOptions: string[];
+      choose: string;
+      ctcPlaceholder: string;
+      resumeHint: string;
+      optional: string;
+      submit: string;
+      sending: string;
+      close: string;
+      invalid: string;
+      fileType: string;
+      fileSize: string;
+      busy: string;
+      sent: string;
+      failed: string;
+    };
   };
   contact: PageBase & {
     emailLabel: string;

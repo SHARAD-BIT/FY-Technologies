@@ -27,7 +27,11 @@ Set these in `.env.local` for development, or in the hosting dashboard for produ
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes, before `npm run build` | The public address of the site. Canonical URLs, `sitemap.xml`, `robots.txt` and share images are built from it. |
 | `CONTENT_API_URL` | No | An external backend or CMS that serves the same JSON as the built-in `/api` routes. Leave unset to use the built-in API. |
-| `BRIEF_WEBHOOK_URL` | No | Where "Start a project" briefs are sent, as a JSON POST (Slack, Zapier, Make, or your own endpoint). Without it, "Send brief" cannot deliver anything: the form points the visitor to its "Send on WhatsApp" button, or opens their email app once a real email address is set. |
+| `BRIEF_WEBHOOK_URL` | No | Where "Start a project" briefs are sent, as a JSON POST (Slack, Zapier, Make, or your own endpoint). Without it, briefs are emailed when the mail settings below are set. With neither, "Send brief" cannot deliver anything and the form points the visitor to its "Send on WhatsApp" button. |
+| `SMTP_USER`, `SMTP_PASS` | For the forms to send email | The login that sends the forms' email: job applications from `/careers` (resume attached) and project briefs. For Gmail, the Gmail address and an app password (Google Account, Security, 2-Step Verification, App passwords), never the normal password. |
+| `SMTP_HOST`, `SMTP_PORT`, `MAIL_TO` | No | Default to `smtp.gmail.com`, `465` and the email address in the content store. |
+
+On the server these come from GitHub: add `SMTP_USER` and `SMTP_PASS` under Settings, Secrets and variables, Actions, and the deploy workflow writes them to `.env.production.local` on the server. Never commit them.
 
 ## How content reaches the page
 
@@ -78,7 +82,7 @@ To add a service, add an entry to `services` in the content store. Its page, sit
 | `/process` | The five steps, with what the client gets and gives at each | `src/app/process/page.tsx` |
 | `/about` | What the company holds to | `src/app/about/page.tsx` |
 | `/faq` | Every question, grouped | `src/app/faq/page.tsx` |
-| `/careers` | Open positions, each with an Apply button that starts an email | `src/app/careers/page.tsx` |
+| `/careers` | Open positions. Apply opens a form that is emailed to the company with the resume attached (`/api/apply`) | `src/app/careers/page.tsx` |
 | `/contact` | The project brief form and what happens next | `src/app/contact/page.tsx` |
 | 404 | | `src/app/not-found.tsx` |
 
