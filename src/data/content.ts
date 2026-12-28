@@ -75,6 +75,7 @@ export const content: SiteContent = {
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
     { label: 'Careers', href: '/careers' },
+    { label: 'Vault', href: '/vault' },
     { label: 'Contact', href: '/contact' },
   ],
 
