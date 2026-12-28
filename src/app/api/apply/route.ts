@@ -1,4 +1,5 @@
 import { content } from '@/data/content';
+import { attachment, clientIp, rateLimiter, text, upload } from '@/lib/forms';
 import { mailConfigured, oneLine, sendMail } from '@/lib/mail';
 
 /**
@@ -6,7 +7,8 @@ import { mailConfigured, oneLine, sendMail } from '@/lib/mail';
  *
  * The form is sent as multipart form data, with the resume as a file and, if the applicant
  * chose to add one, an Aadhaar card. The application is emailed to the company inbox with
- * the files attached (see src/lib/mail.ts for the settings). Nothing is stored on the server. Without mail settings the route still validates the application and answers
+ * the files attached (see src/lib/mail.ts for the settings). Nothing is stored on the server.
+ * Without mail settings the route still validates the application and answers
  * { delivered: false }, and the form tells the applicant to email their CV instead.
  */
 
@@ -15,35 +17,8 @@ const FILE_TYPES = /\.(pdf|doc|docx)$/i;
 const MAX_ID = 2 * 1024 * 1024;
 const ID_TYPES = /\.(pdf|jpe?g|png)$/i;
 
-const upload = (data: FormData, key: string) => {
-  const v = data.get(key);
-  return v instanceof File && v.size > 0 ? v : null;
-};
-const attachment = async (file: File) => ({
-  filename: file.name.replace(/[^\w.\- ()]+/g, '_').slice(-120),
-  content: Buffer.from(await file.arrayBuffer()),
-  contentType: file.type || undefined,
-});
-
 // At most a few applications from one address in ten minutes, to keep the inbox usable.
-const WINDOW = 10 * 60 * 1000;
-const LIMIT = 5;
-const seen = new Map<string, number[]>();
-
-function tooMany(ip: string | null) {
-  if (!ip) return false; // no address to count by
-  const now = Date.now();
-  const recent = (seen.get(ip) ?? []).filter((t) => now - t < WINDOW);
-  if (recent.length >= LIMIT) return true;
-  seen.set(ip, [...recent, now]);
-  if (seen.size > 5000) seen.clear();
-  return false;
-}
-
-const text = (data: FormData, key: string, max: number) => {
-  const v = data.get(key);
-  return typeof v === 'string' ? v.trim().slice(0, max) : '';
-};
+const tooMany = rateLimiter(5, 10 * 60 * 1000);
 
 export async function POST(req: Request) {
   let data: FormData;
@@ -88,7 +63,7 @@ export async function POST(req: Request) {
   if (file.size > MAX_FILE) return Response.json({ ok: false, error: 'File too large', fields: ['resume'] }, { status: 413 });
   if (aadhaar && aadhaar.size > MAX_ID) return Response.json({ ok: false, error: 'File too large', fields: ['aadhaar'] }, { status: 413 });
 
-  if (tooMany(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null)) {
+  if (tooMany(clientIp(req))) {
     return Response.json({ ok: false, error: 'Too many applications, try again later' }, { status: 429 });
   }
   if (!mailConfigured()) return Response.json({ ok: true, delivered: false });
@@ -120,7 +95,7 @@ export async function POST(req: Request) {
       subject: `${careers.subject}: ${a.position} - ${a.name}`,
       text: body,
       replyTo: a.email,
-      attachments: await Promise.all([file, ...(aadhaar ? [aadhaar] : [])].map(attachment)),
+      attachments: await Promise.all([file, ...(aadhaar ? [aadhaar] : [])].map((f) => attachment(f))),
     });
     return Response.json({ ok: true, delivered: true });
   } catch (err) {

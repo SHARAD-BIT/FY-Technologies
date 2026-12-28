@@ -83,6 +83,7 @@ To add a service, add an entry to `services` in the content store. Its page, sit
 | `/about` | What the company holds to | `src/app/about/page.tsx` |
 | `/faq` | Every question, grouped | `src/app/faq/page.tsx` |
 | `/careers` | Open positions. Apply opens a form that is emailed to the company with the resume attached, plus an Aadhaar card if the applicant adds one (`/api/apply`). The files are not stored on the server | `src/app/careers/page.tsx` |
+| `/vault` | Document vault: asks for an email, then shows one upload box for each document (10th, 12th, Bachelor's, Master's, Aadhaar, PAN) and emails the files to the company (`/api/vault`). The files are not stored on the server. The page is kept out of search results (`noindex` in the content store) | `src/app/vault/page.tsx` |
 | `/contact` | The project brief form and what happens next | `src/app/contact/page.tsx` |
 | 404 | | `src/app/not-found.tsx` |
 

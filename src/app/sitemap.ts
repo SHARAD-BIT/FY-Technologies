@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getContent } from '@/lib/api';
 import { servicePath, siteUrl } from '@/lib/seo';
+import type { PageBase } from '@/lib/types';
 
 /**
  * lastmod comes from each entry's `updated` date in the content store, the day that
@@ -15,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = siteUrl();
   return [
     { url: `${url}/`, ...lastMod(c.seo.updated), changeFrequency: 'monthly', priority: 1 },
-    ...Object.values(c.pages).map((p) => ({ url: `${url}${p.path}`, ...lastMod(p.updated), changeFrequency: 'monthly' as const, priority: 0.9 })),
+    ...Object.values(c.pages).filter((p: PageBase) => !p.noindex).map((p) => ({ url: `${url}${p.path}`, ...lastMod(p.updated), changeFrequency: 'monthly' as const, priority: 0.9 })),
     ...c.services.items.map((s) => ({ url: `${url}${servicePath(s.slug)}`, ...lastMod(s.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
   ];
 }

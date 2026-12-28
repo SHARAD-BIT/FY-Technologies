@@ -40,6 +40,8 @@ export interface PageBase {
   crumb: string;
   seo: { title: string; description: string };
   hero: { title: Line[]; lede: string };
+  /** Keeps the page out of search results and sitemap.xml. For pages that are only useful to people we send the link to. */
+  noindex?: boolean;
 }
 
 export interface Pages {
@@ -115,6 +117,40 @@ export interface Pages {
       busy: string;
       sent: string;
       failed: string;
+    };
+  };
+  vault: PageBase & {
+    form: {
+      emailTitle: string;
+      emailSub: string;
+      email: string;
+      next: string;
+      emailInvalid: string;
+      docsTitle: string;
+      docsSub: string;
+      hint: string;
+      sendingAs: string;
+      change: string;
+      /** One upload box for each. `key` is the form field name, `label` is written on the box and in the email. */
+      docs: { key: string; label: string }[];
+      upload: string;
+      replace: string;
+      remove: string;
+      badType: string;
+      badSize: string;
+      none: string;
+      total: string;
+      oneReady: string;
+      manyReady: string;
+      submit: string;
+      sending: string;
+      busy: string;
+      failed: string;
+      sentTitle: string;
+      sent: string;
+      again: string;
+      subject: string;
+      noScript: string;
     };
   };
   contact: PageBase & {

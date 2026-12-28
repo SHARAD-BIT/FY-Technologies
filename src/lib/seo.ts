@@ -20,6 +20,7 @@ export function pageMetadata(c: SiteContent, page: PageBase): Metadata {
     title: page.seo.title,
     description: page.seo.description,
     alternates: { canonical: page.path },
+    ...(page.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: { type: 'website', siteName: c.site.name, title, description: page.seo.description, url: page.path, locale: 'en_US' },
     twitter: { card: 'summary_large_image', title, description: page.seo.description },
   };
