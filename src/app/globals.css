@@ -192,6 +192,7 @@ button { font: inherit; color: inherit; }
 .hero-shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(52% 44% at 50% 52%, rgba(0, 0, 0, .5), transparent 100%), radial-gradient(75% 65% at 50% 46%, transparent, rgba(0, 0, 0, .6) 82%), linear-gradient(rgba(0, 0, 0, .45), transparent 30% 62%, #000); }
 .hero-inner { position: relative; z-index: 2; max-width: 1400px; padding: 120px var(--gutter) 80px; text-align: center; }
 .hero-title { font-size: clamp(54px, min(10.6vw, 19.1vh), 176px); font-weight: 700; letter-spacing: -.055em; line-height: .9; }
+.hero-sub strong { font-weight: 700; color: #fff; }
 .hero-sub { max-width: 660px; margin: 34px auto 0; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; color: rgba(245, 245, 247, .8); }
 .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
 .hero-proof { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 46px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
@@ -606,6 +607,10 @@ button { font: inherit; color: inherit; }
 .foot-cols a { display: block; padding: 5px 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); transition: color .25s; }
 .foot-cols a:hover { color: #fff; }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-top: 9vh; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+.foot-addr { display: block; max-width: 340px; margin-top: 18px; font-size: 14px; line-height: 1.6; color: var(--ink-3); transition: color .25s; }
+.foot-addr:hover { color: #fff; }
+.foot-addr address, .ct-address { font-style: normal; }
+.foot-addr address span, .ct-address span { display: block; text-wrap: balance; }
 .foot-social { display: flex; gap: 10px; margin-top: 24px; }
 .foot-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; color: var(--ink-2); transition: background .3s, color .3s, border-color .3s; }
 .foot-social a:hover { background: #fff; border-color: #fff; color: #000; }
@@ -701,6 +706,9 @@ button { font: inherit; color: inherit; }
 .ct-method { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 32px 32px; border-radius: 28px; }
 .ct-label, .ct-next h2 { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
 .ct-value { padding-right: 52px; font-size: clamp(19px, 1.9vw, 27px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere; }
+.ct-address { font-size: clamp(16px, 1.4vw, 20px); font-weight: 500; letter-spacing: -.015em; line-height: 1.45; }
+.ct-hint { font-size: 14px; color: var(--ink-3); transition: color .25s; }
+.ct-method:hover .ct-hint { color: #fff; }
 .ct-phones .ct-value { padding-right: 0; transition: color .25s; }
 .ct-phones .ct-value:hover { color: var(--ink-2); }
 .ct-next { padding: 8px 4px 0; }

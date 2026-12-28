@@ -22,6 +22,14 @@ export const content: SiteContent = {
     // The number the WhatsApp button, links and brief form open a chat with.
     whatsapp: { number: '919625351900', label: '+91 96253 51900', greeting: 'Hello FY Technologies, I’d like to talk about a project.' },
     linkedin: 'https://www.linkedin.com/company/fy-technologies/',
+    address: {
+      lines: ['NHPC Metro Station 13B, Sector 32 DLF Area', 'Block A, DLF Industrial Area, Sector 32', 'Faridabad, Haryana 121003'],
+      street: 'NHPC Metro Station 13B, Sector 32 DLF Area, Block A, DLF Industrial Area, Sector 32',
+      locality: 'Faridabad',
+      region: 'Haryana',
+      postalCode: '121003',
+      country: 'IN',
+    },
     locale: 'en',
     keywords: [
       'website development company',
@@ -40,7 +48,7 @@ export const content: SiteContent = {
     updated: '2026-12-21',
     description:
       'FY Technologies builds websites, custom CRMs, learning platforms and Android and iOS apps. One team designs it, builds it and looks after it once it is live.',
-    ogTitle: [{ text: 'Made to fit.' }, { text: 'Built to last.', chrome: true }],
+    ogTitle: [{ text: 'Future' }, { text: 'yours.', chrome: true }],
     ogTagline: 'Websites, CRM, LMS, Android and iOS apps',
   },
 
@@ -57,6 +65,7 @@ export const content: SiteContent = {
     newTab: 'opens in a new tab',
     whatsapp: 'Chat on WhatsApp',
     linkedin: 'FY Technologies on LinkedIn',
+    map: 'Open in Google Maps',
   },
 
   nav: [
@@ -69,8 +78,11 @@ export const content: SiteContent = {
   ],
 
   hero: {
-    title: [{ text: 'Made to fit.' }, { text: 'Built to last.', chrome: true }],
-    sub: 'FY Technologies designs and builds websites, CRMs, learning platforms and mobile apps for Android and iOS. One team, from the first sketch to the day it goes live, and after.',
+    title: [{ text: 'Future' }, { text: 'yours.', chrome: true }],
+    sub: [
+      { text: 'FY Technologies', strong: true },
+      { text: ' designs and builds websites, CRMs, learning platforms and mobile apps for Android and iOS. One team, from the first sketch to the day it goes live, and after.' },
+    ],
     secondaryCta: { label: 'See what we build', href: '/work' },
     proof: ['Websites', 'CRM', 'LMS', 'Android & iOS apps'],
   },
@@ -930,6 +942,7 @@ export const content: SiteContent = {
       emailLabel: 'Email us',
       whatsappLabel: 'WhatsApp',
       phoneLabel: 'Call us',
+      addressLabel: 'Office',
       next: {
         title: 'What happens next',
         steps: [

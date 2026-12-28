@@ -72,6 +72,7 @@ export interface Pages {
     emailLabel: string;
     whatsappLabel: string;
     phoneLabel: string;
+    addressLabel: string;
     next: { title: string; steps: Item[] };
     formTitle: string;
   };
@@ -158,6 +159,11 @@ export interface SiteContent {
     whatsapp?: { number: string; label: string; greeting: string };
     /** The company page on LinkedIn. */
     linkedin?: string;
+    /**
+     * The office address. `lines` is how it is shown, one line each; the other fields feed
+     * search engines. `mapUrl` is optional: without it the map link searches for the address.
+     */
+    address?: { lines: string[]; street: string; locality: string; region: string; postalCode: string; country: string; mapUrl?: string };
     locale: string;
     keywords: string[];
   };
@@ -176,9 +182,10 @@ export interface SiteContent {
     newTab: string;
     whatsapp: string;
     linkedin: string;
+    map: string;
   };
   nav: NavLink[];
-  hero: { title: Line[]; sub: string; secondaryCta: NavLink; proof: string[] };
+  hero: { title: Line[]; sub: TextPart[]; secondaryCta: NavLink; proof: string[] };
   built: { title: Line[]; url: { scheme: string; host: string }; caption: string; sample: SampleSite };
   marquee: { label: string; rows: string[][] };
   intro: {

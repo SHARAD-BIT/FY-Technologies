@@ -3,7 +3,7 @@ import BriefForm from '@/components/BriefForm';
 import PageHero from '@/components/PageHero';
 import { JsonLd } from '@/components/Text';
 import { getContent } from '@/lib/api';
-import { whatsappUrl } from '@/lib/contact';
+import { mapsUrl, whatsappUrl } from '@/lib/contact';
 import { crumbsLd, pageMetadata, siteUrl } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,6 +43,16 @@ export default async function ContactPage() {
             <span className="ct-value">{c.site.email}</span>
             <i className="arrow" aria-hidden="true" />
           </a>
+          {c.site.address && (
+            <a className="ct-method glass glass-flat fade" href={mapsUrl(c.site.address)} target="_blank" rel="noopener">
+              <span className="ct-label">{page.addressLabel}</span>
+              <address className="ct-value ct-address">
+                {c.site.address.lines.map((l) => <span key={l}>{l}</span>)}
+              </address>
+              <span className="ct-hint">{c.ui.map}<span className="sr-only"> ({c.ui.newTab})</span></span>
+              <i className="arrow" aria-hidden="true" />
+            </a>
+          )}
           <div className="ct-next fade">
             <h2>{page.next.title}</h2>
             <ol>

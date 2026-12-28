@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { Faq, PageBase, Service, SiteContent } from './types';
-import { isRealEmail } from '@/lib/contact';
+import { isRealEmail, mapsUrl } from '@/lib/contact';
 
 /**
  * The public origin of the site. Set NEXT_PUBLIC_SITE_URL in production: canonical
@@ -30,14 +30,30 @@ export function organizationLd(c: SiteContent) {
   const url = siteUrl();
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    // With an office address the company is also a local business, which is what Google reads
+    // for local results. It supports a Google Business Profile; it does not replace one.
+    '@type': c.site.address ? ['Organization', 'ProfessionalService'] : 'Organization',
     '@id': `${url}/#organization`,
     name: c.site.name,
     url,
     description: c.site.description,
     logo: `${url}/logo.png`,
+    image: `${url}/logo.png`,
     ...(isRealEmail(c.site.email) ? { email: c.site.email } : {}),
     ...(c.site.linkedin ? { sameAs: [c.site.linkedin] } : {}),
+    ...(c.site.address
+      ? {
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: c.site.address.street,
+            addressLocality: c.site.address.locality,
+            addressRegion: c.site.address.region,
+            postalCode: c.site.address.postalCode,
+            addressCountry: c.site.address.country,
+          },
+          hasMap: mapsUrl(c.site.address),
+        }
+      : {}),
     ...(c.site.phones.length
       ? {
           telephone: c.site.phones[0].tel,

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LinkedInIcon } from '@/components/LinkedIn';
 import { BriefLink } from '@/components/Text';
 import { getYear } from '@/lib/api';
-import { whatsappUrl } from '@/lib/contact';
+import { mapsUrl, whatsappUrl } from '@/lib/contact';
 import type { SiteContent } from '@/lib/types';
 
 export default async function Footer({ c }: { c: SiteContent }) {
@@ -17,6 +17,12 @@ export default async function Footer({ c }: { c: SiteContent }) {
               <Image src="/fy-mark.png" alt={c.site.name} width={426} height={279} sizes="70px" className="logo-img" />
             </Link>
             <p className="foot-line">{c.footer.line}</p>
+            {c.site.address && (
+              <a className="foot-addr" href={mapsUrl(c.site.address)} target="_blank" rel="noopener" title={c.ui.map}>
+                <address>{c.site.address.lines.map((l) => <span key={l}>{l}</span>)}</address>
+                <span className="sr-only">{c.ui.map} ({c.ui.newTab})</span>
+              </a>
+            )}
             {c.site.linkedin && (
               <div className="foot-social">
                 <a href={c.site.linkedin} target="_blank" rel="noopener" title={c.ui.linkedin}>

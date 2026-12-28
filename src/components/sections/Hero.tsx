@@ -14,7 +14,9 @@ export default function Hero({ hero, ui }: { hero: SiteContent['hero']; ui: Site
         <h1 className="hero-title reveal">
           <Lines lines={hero.title} />
         </h1>
-        <p className="hero-sub fade" style={vars({ '--d': '.35s' })}>{hero.sub}</p>
+        <p className="hero-sub fade" style={vars({ '--d': '.35s' })}>
+          {hero.sub.map((part) => (part.strong ? <strong key={part.text}>{part.text}</strong> : part.text))}
+        </p>
         <div className="hero-ctas fade" style={vars({ '--d': '.5s' })}>
           <BriefLink className="btn btn-solid"><span>{ui.startProject}</span></BriefLink>
           <Link className="btn btn-glass glass" href={hero.secondaryCta.href}><span>{hero.secondaryCta.label}</span></Link>
