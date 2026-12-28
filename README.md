@@ -78,6 +78,7 @@ To add a service, add an entry to `services` in the content store. Its page, sit
 | `/process` | The five steps, with what the client gets and gives at each | `src/app/process/page.tsx` |
 | `/about` | What the company holds to | `src/app/about/page.tsx` |
 | `/faq` | Every question, grouped | `src/app/faq/page.tsx` |
+| `/careers` | Open positions, each with an Apply button that starts an email | `src/app/careers/page.tsx` |
 | `/contact` | The project brief form and what happens next | `src/app/contact/page.tsx` |
 | 404 | | `src/app/not-found.tsx` |
 

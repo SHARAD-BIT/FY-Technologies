@@ -74,6 +74,7 @@ export const content: SiteContent = {
     { label: 'Process', href: '/process' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
+    { label: 'Careers', href: '/careers' },
     { label: 'Contact', href: '/contact' },
   ],
 
@@ -692,6 +693,7 @@ export const content: SiteContent = {
           { label: 'About', href: '/about' },
           { label: 'Buy or build', href: '/#compare' },
           { label: 'FAQ', href: '/faq' },
+          { label: 'Careers', href: '/careers' },
         ],
       },
       {
@@ -924,6 +926,28 @@ export const content: SiteContent = {
       generalTitle: [{ text: 'The' }, { text: 'basics.', chrome: true }],
       workingTitle: [{ text: 'Working' }, { text: 'together.', chrome: true }],
       serviceMore: 'About this service',
+    },
+
+    careers: {
+      path: '/careers',
+      updated: '2026-12-28',
+      crumb: 'Careers',
+      seo: {
+        title: 'Careers',
+        description:
+          'Careers at FY Technologies. We are hiring a Content Creator, a Business Development Executive and a Content Strategist. Email your CV to apply.',
+      },
+      hero: {
+        title: [{ text: 'Come build' }, { text: 'with us.', chrome: true }],
+        lede: 'These are the roles we’re hiring for right now. Pick one and send us your CV with a few lines about your work.',
+      },
+      openTitle: [{ text: 'Open' }, { text: 'positions.', chrome: true }],
+      // To describe a role, add `body: '...'` next to its title.
+      positions: [{ title: 'Content Creator' }, { title: 'Business Development Executive' }, { title: 'Content Strategist' }],
+      apply: 'Apply',
+      subject: 'Application',
+      applyBefore: 'Email your CV to',
+      applyAfter: 'with the position in the subject line. Each Apply button starts that email for you.',
     },
 
     contact: {

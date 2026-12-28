@@ -68,6 +68,17 @@ export interface Pages {
     never: { title: Line[]; items: string[] };
   };
   faq: PageBase & { generalTitle: Line[]; workingTitle: Line[]; serviceMore: string };
+  careers: PageBase & {
+    openTitle: Line[];
+    /** The roles being hired for. `body` is optional: a sentence or two about the role. */
+    positions: { title: string; body?: string }[];
+    /** Button text, and the start of the email subject it opens ("Application: Content Creator"). */
+    apply: string;
+    subject: string;
+    /** The sentence around the email address: "<applyBefore> name@company.com <applyAfter>". */
+    applyBefore: string;
+    applyAfter: string;
+  };
   contact: PageBase & {
     emailLabel: string;
     whatsappLabel: string;
