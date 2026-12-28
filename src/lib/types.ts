@@ -94,6 +94,7 @@ export interface Pages {
         company: string;
         link: string;
         resume: string;
+        aadhaar: string;
         message: string;
       };
       experienceOptions: string[];
@@ -101,6 +102,7 @@ export interface Pages {
       choose: string;
       ctcPlaceholder: string;
       resumeHint: string;
+      aadhaarHint: string;
       optional: string;
       submit: string;
       sending: string;
@@ -108,6 +110,8 @@ export interface Pages {
       invalid: string;
       fileType: string;
       fileSize: string;
+      aadhaarType: string;
+      aadhaarSize: string;
       busy: string;
       sent: string;
       failed: string;
